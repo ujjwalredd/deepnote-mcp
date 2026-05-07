@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "deepnote": {
+      "command": "/Users/ujjwalreddyks/.deepnote/venv/bin/python",
+      "args": ["/Users/ujjwalreddyks/Desktop/temp/deepnote-mcp/src/server.py"],
+      "env": {
+        "DEEPNOTE_MCP_DATA_DIR": "/Users/ujjwalreddyks/Desktop/temp/deepnote-mcp/examples"
+      }
+    }
+  }
+}

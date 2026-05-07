@@ -1,0 +1,80 @@
+metadata:
+  createdAt: 2026-05-07T20:17:14.175Z
+project:
+  id: 3d37f8b5-0c23-4ff2-b9e4-d18625d6f2ee
+  initNotebookId: 973e776f-31fe-4b02-8416-ef3514dbb9e7
+  integrations: []
+  name: cities_weather
+  notebooks:
+    - blocks:
+        - id: 06747af2-5a90-40b2-b2bb-46ef834464e0
+          blockGroup: 9734a663-e46c-49f2-815f-fedc727cbac2
+          sortingKey: "000000"
+          outputs: []
+          type: code
+          content: >-
+            # Expects `cities` DataFrame in session (call load_csv first)
+
+            import pandas as pd
+
+            cities['date'] = pd.to_datetime(cities['date'])
+
+            cities['month'] = cities['date'].dt.month
+
+            cities['year'] = cities['date'].dt.year
+
+            print(f'shape: {cities.shape} | distinct cities: {cities.city.nunique()} | range: {cities.date.min().date()}
+            → {cities.date.max().date()}')
+
+            cities.head()
+          metadata: {}
+        - id: 8c785e11-bd3b-4deb-80ec-e4f2705fbfbd
+          blockGroup: bc84082f-9859-4357-ae71-2378dbb7777e
+          sortingKey: "000001"
+          outputs: []
+          type: code
+          content: >-
+            # Top 10 hottest cities by mean summer (Apr–Jun) max temperature
+
+            summer = cities[cities['month'].isin([4, 5, 6])]
+
+            hottest = (summer.groupby('city', as_index=False)['tmax']
+                              .mean()
+                              .nlargest(10, 'tmax')
+                              .round(1))
+            hottest
+          metadata: {}
+        - id: 79e3ece8-7784-47b8-ba6a-e4d0f6f0104b
+          blockGroup: afab8f8a-9147-42b9-8a32-2e5f8a92380d
+          sortingKey: "000002"
+          outputs: []
+          type: code
+          content: >-
+            # Delhi year-over-year average temperature
+
+            delhi_yoy = (cities.query("city == 'Delhi'")
+                               .groupby('year', as_index=False)['tavg']
+                               .mean()
+                               .round(2))
+            delhi_yoy
+          metadata: {}
+        - id: 322a619a-d51e-4a92-a777-ec18d07f033a
+          blockGroup: 024e65f3-377e-48ea-9ff3-2f365b42fab1
+          sortingKey: "000003"
+          outputs: []
+          type: code
+          content: >-
+            # Wettest cities by total precipitation across the dataset
+
+            wettest = (cities.groupby('city', as_index=False)['prcp']
+                             .sum()
+                             .nlargest(5, 'prcp')
+                             .round(0))
+            wettest
+          metadata: {}
+      executionMode: block
+      id: 973e776f-31fe-4b02-8416-ef3514dbb9e7
+      isModule: false
+      name: _tmp_cities
+  settings: {}
+version: 1.0.0
